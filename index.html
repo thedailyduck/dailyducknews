@@ -4,53 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Daily Duck</title>
-<meta name="description" content="The Daily Duck: a kids' newspaper, coming soon.">
+<meta name="claude:search" content="A website mockup for The Daily Duck, a hand-drawn kids' newspaper published one page a day. It has a home page with the latest edition, an archive of past editions and a page for each edition showing the typeset newspaper pages, their stories, a joke to reveal and the original drawing. Bright duck-yellow newspaper look with a hand-lettered masthead.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14130f);--ink:light-dark(#1b1a17,#f3efe2);--soft:light-dark(#5b574c,#b9b3a1)}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
-header{background:#ffc928;color:#1b1a17;border-bottom:4px solid #1b1a17}
-.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14130f);--paper:light-dark(#fff,#1f1d17);--ink:light-dark(#1b1a17,#f3efe2);--soft:light-dark(#5b574c,#b9b3a1);--duck:#ffc928;--duckd:light-dark(#ffc928,#e0a800);--beak:#ff6b1a;--pond:light-dark(#0f7c86,#5cc7cf);--line:light-dark(#1b1a17,#f3efe2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.hand{font-family:Gaegu,"Comic Sans MS",cursive}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.note{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:7px 16px}
+header{background:var(--duck);color:#1b1a17;border-bottom:4px solid #1b1a17}
 .mast{display:flex;align-items:center;gap:clamp(12px,3vw,28px);padding-block:clamp(14px,2.5vw,26px)}
 .mast svg{width:clamp(64px,11vw,112px);flex:none}
-h1{margin:0;font:700 clamp(44px,8vw,88px)/.9 Gaegu,"Comic Sans MS",cursive}
+.mast h1{margin:0;font:700 clamp(44px,8vw,88px)/.9 Gaegu,cursive;letter-spacing:-.5px}
+.mast h1 a{text-decoration:none}
 .mast p{margin:6px 0 0;font-weight:700;font-size:15px}
-main{flex:1;display:flex;align-items:center;padding-block:clamp(40px,8vw,96px)}
-.kick{display:inline-block;background:#ff6b1a;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px}
-h2{font:700 clamp(40px,7vw,68px)/1.05 Gaegu,"Comic Sans MS",cursive;margin:14px 0 10px}
-main p{max-width:560px;font-size:19px;color:var(--soft);margin:0}
-footer{background:#ffc928;color:#1b1a17;border-top:4px solid #1b1a17;padding-block:22px}
-footer span{font:700 22px Gaegu,"Comic Sans MS",cursive}
+nav{border-top:2px solid #1b1a17;display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:6px;font-weight:800}
+nav a{text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:#1b1a17}
+nav span{margin-left:auto;padding:10px 0;font-weight:700}
+main{padding-block:clamp(24px,4vw,48px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sheet{position:relative;background:#fff;padding:8px;border:2px solid #1b1a17;box-shadow:8px 8px 0 var(--duckd);transform:rotate(-1deg)}
+.pg{position:relative;width:100%;aspect-ratio:816/1056;overflow:hidden;background:#fff}
+.pg iframe{position:absolute;top:0;left:0;width:816px;height:1056px;border:0;transform-origin:0 0;pointer-events:none}
+.zbtn{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border:2px solid #1b1a17;border-radius:999px;background:var(--duck);color:#1b1a17;font:800 15px Nunito,sans-serif;cursor:pointer}
+.orig{margin-top:26px}.orig summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.orig img{margin-top:12px;border:2px solid var(--line)}
+.sheet+.sheet{margin-top:28px;transform:rotate(1deg)}
+.kick{display:inline-block;background:var(--beak);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px}
+h2{font:700 clamp(36px,5.5vw,52px)/1.05 Gaegu,cursive;margin:12px 0 8px}
+h3{font:700 28px/1.1 Gaegu,cursive;margin:0 0 6px}
+.meta{color:var(--soft);font-size:15px;margin:0 0 18px}
+.stories{list-style:none;padding:0;margin:0 0 22px;border-top:2px solid var(--line)}
+.stories li{padding:12px 0;border-bottom:1px dashed var(--soft)}
+.stories b{display:block;font-family:Gaegu,cursive;font-size:24px;line-height:1.15}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid #1b1a17;background:var(--duck);color:#1b1a17;font:800 16px Nunito,sans-serif;text-decoration:none;border-radius:999px;box-shadow:3px 3px 0 #1b1a17;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pond);outline-offset:3px}
+.joke{margin-top:26px;background:var(--pond);color:#fff;padding:20px 22px;border-radius:14px}
+.joke p{margin:0 0 10px;font:700 26px/1.2 Gaegu,cursive}
+.joke button{background:#fff;color:#0f3f44;border:0;min-height:44px;padding:0 18px;border-radius:999px;font:800 15px Nunito,sans-serif;cursor:pointer}
+.joke .a{display:none;font-size:28px}
+.joke.open .a{display:block}.joke.open button{display:none}
+.sec{margin-top:clamp(40px,6vw,72px)}
+.sec>h3{font-size:34px;border-bottom:3px solid var(--line);padding-bottom:6px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.card{display:block;text-decoration:none;background:var(--paper);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.card .th{aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:2px solid var(--line)}
+.card div+div{padding:12px 14px 16px}
+.card small{color:var(--soft);font-size:14px}
+.card b{display:block;font:700 25px/1.1 Gaegu,cursive;margin-top:2px}
+.card:hover b{text-decoration:underline}
+.arch{list-style:none;padding:0;margin:0}
+.arch li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px dashed var(--soft);align-items:baseline}
+.arch time{font-weight:800;color:var(--soft);font-size:15px}
+.arch a{font:700 26px/1.15 Gaegu,cursive;text-decoration:none}.arch a:hover{text-decoration:underline}
+.arch span{display:block;color:var(--soft);font-size:15px}
+.about{max-width:680px}
+.about li{margin-bottom:8px}
+.back{display:inline-block;margin-bottom:14px;font-weight:800;text-decoration:none;padding:10px 0}
+footer{background:var(--duck);color:#1b1a17;border-top:4px solid #1b1a17;padding-block:22px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgb(0 0 0/.8)}
+dialog .pg{width:min(94vw,calc(92vh*816/1056))}
+dialog button{position:fixed;top:12px;right:12px;min-height:44px;min-width:44px;border-radius:50%;border:2px solid #1b1a17;background:var(--duck);font:800 22px Nunito;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.sheet{transform:none!important}}
 </style>
 </head>
 <body>
+<div class="note">Website mockup with her first three issues.</div>
 <header>
-  <div class="wrap mast">
-    <svg viewBox="0 0 120 100" aria-hidden="true">
-      <ellipse cx="60" cy="92" rx="44" ry="6" fill="#1b1a17" opacity=".18"/>
-      <path d="M18 62c0-18 16-26 34-24 6-14 18-22 32-18 14 4 18 20 12 32-4 8-2 14 4 18-8 18-32 22-52 20C28 88 18 78 18 62z" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M30 64c8 10 26 12 40 6" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round"/>
-      <path d="M98 40l18 4c2 1 2 4 0 5l-18 6z" fill="#ff6b1a" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="86" cy="34" r="4.5" fill="#1b1a17"/>
-      <rect x="58" y="6" width="26" height="12" rx="2" fill="#1b1a17" transform="rotate(-8 70 12)"/>
-      <rect x="52" y="17" width="40" height="5" rx="2" fill="#1b1a17" transform="rotate(-8 70 19)"/>
-    </svg>
-    <div>
-      <h1>The Daily Duck</h1>
-      <p>All the news that's fit to quack</p>
+  <div class="wrap">
+    <div class="mast">
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <ellipse cx="60" cy="92" rx="44" ry="6" fill="#1b1a17" opacity=".18"/>
+        <path d="M18 62c0-18 16-26 34-24 6-14 18-22 32-18 14 4 18 20 12 32-4 8-2 14 4 18-8 18-32 22-52 20C28 88 18 78 18 62z" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M30 64c8 10 26 12 40 6" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 40l18 4c2 1 2 4 0 5l-18 6z" fill="#ff6b1a" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="86" cy="34" r="4.5" fill="#1b1a17"/>
+        <rect x="58" y="6" width="26" height="12" rx="2" fill="#1b1a17" transform="rotate(-8 70 12)"/>
+        <rect x="52" y="17" width="40" height="5" rx="2" fill="#1b1a17" transform="rotate(-8 70 19)"/>
+      </svg>
+      <div>
+        <h1><a href="#home">The Daily Duck</a></h1>
+        <p>All the news that's fit to quack</p>
+      </div>
     </div>
+    <nav>
+      <a href="#home" id="n-home">Today</a>
+      <a href="#archive" id="n-archive">All editions</a>
+      <a href="#about" id="n-about">About the paper</a>
+      <span id="today"></span>
+    </nav>
   </div>
 </header>
-<main>
+<main class="wrap" id="view"></main>
+<footer>
   <div class="wrap">
-    <span class="kick">Hold the presses!</span>
-    <h2>Coming soon!</h2>
-    <p>Our Editor-in-Chief is busy drawing the very first issue. Waddle back soon for news, comics, jokes and more.</p>
+    <span class="hand" style="font-size:22px;font-weight:700">Quack! See you tomorrow.</span>
+    <span>No comments, no ads, no tracking.</span>
   </div>
-</main>
-<footer><div class="wrap"><span>Quack! See you soon.</span></div></footer>
+</footer>
+<dialog id="zoom"><button id="zx" aria-label="Close">×</button><div class="pg" id="zi"></div></dialog>
+<script>
+{
+const posts=[
+ {slug:'its-snowing',date:'2026-12-14',ed:3,title:"It's snowing!",kick:'Winter edition',pages:['editions/3-front.html'],orig:['img/winter.jpg'],
+  dek:'Snow is here, winter break is next week, and the teddy bear finally has a name.',
+  stories:[
+   ['New name for teddy bear','Say hello to Sir Teddy Cubbington.'],
+   ["It's snowing!",'Winter break next week! Even the snowman says yay.'],
+   ['Winter activities','Pick two: go skiing, build a snowman, have a snowball fight, go sledding, or drink hot cocoa.'],
+   ['Reading goal (optional)','10 books.'],
+   ['Draw of the day','A bunny in nine steps, plus space to draw your own.'],
+   ['Compliment of the day','You are awesome!']],
+  joke:["Why can't you give Elsa a pet?",'She will always let it go!']},
+ {slug:'monkey-dance',date:'2026-12-13',ed:2,title:'Monkey dancing to Dance Monkey',kick:'Breaking news',pages:['editions/2-front.html','editions/2-comic.html'],orig:['img/monkey.jpg','img/detective.jpg'],
+  dek:'A big day at the local zoo, a new Detective Duck episode, and a twelve-panel comic.',
+  stories:[
+   ['Breaking news from the local zoo','Monkey dancing to "Dance Monkey".'],
+   ['New newspaper transportation','Paper airplane!'],
+   ['Emoji of the day','Heart.'],
+   ['Draw of the day','Draw a cat in five steps.'],
+   ['New episode of Detective Duck','The Case of the Missing Mallard.'],
+   ['Goat vs. Duck','Who will win?'],
+   ['Comic time','Touch Grass Trouble, in twelve panels.'],
+   ['Compliment of the day','You are so creative!']],
+  joke:['Why do ducks have feathers?','To cover their butt quack!']},
+ {slug:'touch-grass',date:'2026-12-12',ed:1,title:'New business: the Touch Grass Company',kick:'First edition',pages:['editions/1-front.html','editions/1-comic.html','editions/1-song.html','editions/1-draw.html','editions/1-cookie.html'],orig:['img/cookie.jpg'],
+  dek:'The very first Daily Duck: five pages of news, a comic, a brand-new song and Cookie Day.',
+  stories:[
+   ['New business opened 12/11/26',"The Touch Grass Company, with the new 3-in-1 Touch Grass Fidget. Free samples until January 5!"],
+   ['TV and movies','New season of the Duck Donut Club, only on Quacker. Ducks vs. The Goose, in theaters Dec 15 to 20.'],
+   ['New arrival','Chicken Karate Class 5.'],
+   ['Comic time','Night of the Donut Robbery.'],
+   ['New song released','An Axolotl. Wibble wobble!'],
+   ['Draw of the day','A Christmas tree in six steps.'],
+   ['Cookie Day tomorrow','Lots of sprinkles! The sun is a cookie, and donuts save Cookie Town.']],
+  joke:["Why didn't the toilet paper cross the road?",'It got stuck in the crack!']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(d,o={weekday:'long',month:'long',day:'numeric',year:'numeric'})=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',o)};
+const short=d=>fmt(d,{month:'short',day:'numeric',year:'numeric'});
+const v=document.getElementById('view');
+const joke=p=>p.joke?`<div class="joke"><h3 style="color:#fff">Joke of the day</h3><p>${esc(p.joke[0])}</p><button type="button" class="reveal">Flip for the answer</button><p class="a">${esc(p.joke[1])}</p></div>`:'';
+const sheets=p=>p.pages.map((s,i)=>`<div class="sheet"><div class="pg"><iframe src="${s}" title="Edition ${p.ed}, page ${i+1}" loading="${i?'lazy':'eager'}" scrolling="no" tabindex="-1"></iframe></div><button type="button" class="zbtn" data-src="${s}" aria-label="Zoom page ${i+1}">Zoom</button></div>`).join('')+
+ (p.orig?`<details class="orig"><summary>See her original hand-drawn ${p.orig.length>1?'pages':'page'}</summary>${p.orig.map(o=>`<img src="${o}" alt="Hand-drawn original" loading="lazy">`).join('')}</details>`:'');
+const stories=p=>`<ul class="stories">${p.stories.map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ul>`;
+const card=p=>`<a class="card" href="#${p.slug}"><div class="th"><div class="pg"><iframe src="${p.pages[0]}" title="" loading="lazy" scrolling="no" tabindex="-1"></iframe></div></div><div><small>Edition ${p.ed} · ${short(p.date)} · ${p.pages.length} ${p.pages.length>1?'pages':'page'}</small><b>${esc(p.title)}</b></div></a>`;
+const article=(p,home)=>`<article class="hero">
+  <div>${sheets(p)}</div>
+  <div>
+    ${home?'':'<a class="back" href="#archive">← All editions</a><br>'}
+    <span class="kick">${esc(p.kick)}</span>
+    <h2>${esc(p.title)}</h2>
+    <p class="meta">Edition ${p.ed} · ${fmt(p.date)} · By the Editor-in-Chief</p>
+    <p>${esc(p.dek)}</p>
+    <h3>In this edition</h3>
+    ${stories(p)}
+    ${joke(p)}
+  </div></article>`;
+const views={
+ home:()=>article(posts[0],true)+`<section class="sec"><h3>Earlier editions</h3><div class="grid">${posts.slice(1).map(card).join('')}</div></section>`,
+ archive:()=>`<h2>All editions</h2><p class="meta">${posts.length} editions so far, newest first.</p><ul class="arch">${posts.map(p=>`<li><time datetime="${p.date}">${short(p.date)}</time><div><a href="#${p.slug}">${esc(p.title)}</a><span>Edition ${p.ed} · ${esc(p.dek)}</span></div></li>`).join('')}</ul><section class="sec"><h3>Flip through</h3><div class="grid">${posts.map(card).join('')}</div></section>`,
+ about:()=>`<div class="about"><h2>About the paper</h2>
+  <p>The Daily Duck is a newspaper written and dreamed up and drawn by our Editor-in-Chief, then typeset into a printable paper. Every edition is one page, with breaking news, a joke of the day, a compliment of the day and a step-by-step drawing to try.</p>
+  <h3>Regular sections</h3>
+  <ul><li>Breaking news</li><li>Joke of the day (the answer is always upside down)</li><li>Compliment of the day</li><li>Draw of the day</li><li>Comic time and Detective Duck</li></ul>
+  <h3>House rules</h3>
+  <p>This site has no comments and no ads. The editor and reporters stay anonymous.</p></div>`
+};
+const nav=['home','archive','about'];
+function show(){
+  const h=location.hash.slice(1)||'home';
+  const p=posts.find(x=>x.slug===h);
+  v.innerHTML=p?article(p,false):(views[h]||views.home)();
+  nav.forEach(n=>{const a=document.getElementById('n-'+n);if((n===h)||(!p&&!views[h]&&n==='home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=p?p.title+' · The Daily Duck':'The Daily Duck';
+  window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+const fit=()=>document.querySelectorAll('.pg').forEach(g=>{const f=g.firstElementChild;if(f)f.style.transform=`scale(${g.clientWidth/816})`});
+const ro=new ResizeObserver(fit);ro.observe(document.body);
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zi');
+v.addEventListener('click',e=>{
+  const r=e.target.closest('.reveal');if(r){r.closest('.joke').classList.add('open');return}
+  const z=e.target.closest('.zbtn');if(z&&dlg.showModal){zi.innerHTML=`<iframe src="${z.dataset.src}" title="Zoomed page" scrolling="no"></iframe>`;dlg.showModal();requestAnimationFrame(fit)}
+});
+document.getElementById('zx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+addEventListener('hashchange',show);
+show();
+}
+</script>
 </body>
 </html>
