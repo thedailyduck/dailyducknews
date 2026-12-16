@@ -68,6 +68,13 @@ h3{font:700 28px/1.1 Gaegu,cursive;margin:0 0 6px}
 .about{max-width:680px}
 .about li{margin-bottom:8px}
 .back{display:inline-block;margin-bottom:14px;font-weight:800;text-decoration:none;padding:10px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sub{background:var(--pond);color:#fff;border-top:4px solid #1b1a17}
+.sub .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:28px}
+.sub h3{margin:0;font-size:34px}.sub p{margin:2px 0 0}
+.sub form{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 320px;max-width:480px}
+.sub input[type=email]{flex:1 1 200px;min-height:48px;padding:0 16px;border:2px solid #1b1a17;border-radius:999px;font:16px Nunito,sans-serif}
+.sub .btn{min-height:48px}
 footer{background:var(--duck);color:#1b1a17;border-top:4px solid #1b1a17;padding-block:22px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
@@ -104,6 +111,20 @@ dialog button{position:fixed;top:12px;right:12px;min-height:44px;min-width:44px;
   </div>
 </header>
 <main class="wrap" id="view"></main>
+<section class="sub" aria-labelledby="sub-h">
+  <div class="wrap">
+    <div>
+      <h3 id="sub-h">Get the Duck by email!</h3>
+      <p>New issues land in your inbox. Quack-free unsubscribe anytime.</p>
+    </div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/thedailyduck" method="post" target="_blank" class="embeddable-buttondown-form">
+      <label for="bd-email" class="sr">Your email</label>
+      <input type="email" name="email" id="bd-email" placeholder="your@email.com" required autocomplete="email">
+      <input type="hidden" name="embed" value="1">
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <span class="hand" style="font-size:22px;font-weight:700">Quack! See you tomorrow.</span>
