@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Duck</title>
+<meta name="description" content="The Daily Duck: a kids' newspaper, coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#14130f);--ink:light-dark(#1b1a17,#f3efe2);--soft:light-dark(#5b574c,#b9b3a1)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+header{background:#ffc928;color:#1b1a17;border-bottom:4px solid #1b1a17}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}
+.mast{display:flex;align-items:center;gap:clamp(12px,3vw,28px);padding-block:clamp(14px,2.5vw,26px)}
+.mast svg{width:clamp(64px,11vw,112px);flex:none}
+h1{margin:0;font:700 clamp(44px,8vw,88px)/.9 Gaegu,"Comic Sans MS",cursive}
+.mast p{margin:6px 0 0;font-weight:700;font-size:15px}
+main{flex:1;display:flex;align-items:center;padding-block:clamp(40px,8vw,96px)}
+.kick{display:inline-block;background:#ff6b1a;color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px}
+h2{font:700 clamp(40px,7vw,68px)/1.05 Gaegu,"Comic Sans MS",cursive;margin:14px 0 10px}
+main p{max-width:560px;font-size:19px;color:var(--soft);margin:0}
+footer{background:#ffc928;color:#1b1a17;border-top:4px solid #1b1a17;padding-block:22px}
+footer span{font:700 22px Gaegu,"Comic Sans MS",cursive}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <svg viewBox="0 0 120 100" aria-hidden="true">
+      <ellipse cx="60" cy="92" rx="44" ry="6" fill="#1b1a17" opacity=".18"/>
+      <path d="M18 62c0-18 16-26 34-24 6-14 18-22 32-18 14 4 18 20 12 32-4 8-2 14 4 18-8 18-32 22-52 20C28 88 18 78 18 62z" fill="#fff" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M30 64c8 10 26 12 40 6" fill="none" stroke="#1b1a17" stroke-width="4" stroke-linecap="round"/>
+      <path d="M98 40l18 4c2 1 2 4 0 5l-18 6z" fill="#ff6b1a" stroke="#1b1a17" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="86" cy="34" r="4.5" fill="#1b1a17"/>
+      <rect x="58" y="6" width="26" height="12" rx="2" fill="#1b1a17" transform="rotate(-8 70 12)"/>
+      <rect x="52" y="17" width="40" height="5" rx="2" fill="#1b1a17" transform="rotate(-8 70 19)"/>
+    </svg>
+    <div>
+      <h1>The Daily Duck</h1>
+      <p>All the news that's fit to quack</p>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <span class="kick">Hold the presses!</span>
+    <h2>Coming soon!</h2>
+    <p>Our Editor-in-Chief is busy drawing the very first issue. Waddle back soon for news, comics, jokes and more.</p>
+  </div>
+</main>
+<footer><div class="wrap"><span>Quack! See you soon.</span></div></footer>
+</body>
+</html>
