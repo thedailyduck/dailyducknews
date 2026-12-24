@@ -210,7 +210,7 @@ const article=(p,home)=>`<article class="hero">
     ${home?'':'<a class="back" href="#archive">← All editions</a><br>'}
     <span class="kick">${esc(p.kick)}</span>
     <h2>${esc(p.title)}</h2>
-    <p class="meta">Edition ${p.ed} · ${fmt(p.date)} · By the Editor-in-Chief</p>
+    <p class="meta">Edition ${p.ed} · ${fmt(p.date)} · By The Chicken Writer</p>
     <p>${esc(p.dek)}</p>
     <h3>In this edition</h3>
     ${stories(p)}
@@ -220,7 +220,7 @@ const views={
  home:()=>article(posts[0],true)+`<section class="sec"><h3>Earlier editions</h3><div class="grid">${posts.slice(1).map(card).join('')}</div></section>`,
  archive:()=>`<h2>All editions</h2><p class="meta">${posts.length} editions so far, newest first.</p><ul class="arch">${posts.map(p=>`<li><time datetime="${p.date}">${short(p.date)}</time><div><a href="#${p.slug}">${esc(p.title)}</a><span>Edition ${p.ed} · ${esc(p.dek)}</span></div></li>`).join('')}</ul><section class="sec"><h3>Flip through</h3><div class="grid">${posts.map(card).join('')}</div></section>`,
  about:()=>`<div class="about"><h2>About the paper</h2>
-  <p>The Daily Duck is a newspaper written and dreamed up and drawn by our Editor-in-Chief, then typeset into a printable paper. Every edition is one page, with breaking news, a joke of the day, a compliment of the day and a step-by-step drawing to try.</p>
+  <p>The Daily Duck is a newspaper written and dreamed up and drawn by our Editor-in-Chief, The Chicken Writer, then typeset into a printable paper. Every edition is one page, with breaking news, a joke of the day, a compliment of the day and a step-by-step drawing to try.</p>
   <h3>Regular sections</h3>
   <ul><li>Breaking news</li><li>Joke of the day (the answer is always upside down)</li><li>Compliment of the day</li><li>Draw of the day</li><li>Comic time and Detective Duck</li></ul>
   <h3>House rules</h3>
